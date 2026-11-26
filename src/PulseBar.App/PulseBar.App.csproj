@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+	<Using Remove="System.Drawing" />
+    <ProjectReference Include="..\PulseBar.Core\PulseBar.Core.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+	<UseWindowsForms>true</UseWindowsForms>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+	
+
+</Project>

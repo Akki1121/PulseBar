@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PulseBar.App/PulseBar.App.csproj" />
+    <Project Path="src/PulseBar.Core/PulseBar.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PulseBar.Core.Tests/PulseBar.Core.Tests.csproj" />
+  </Folder>
+</Solution>
