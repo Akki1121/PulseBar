@@ -53,7 +53,7 @@ public sealed class NetworkMonitor : IDisposable
         {
             if (!IsUsable(nic)) continue;
             if (id is not null && nic.Id != id) continue;
-            var stats = nic.GetIPv4Statistics();
+            var stats = nic.GetIPStatistics();
             received += stats.BytesReceived;
             sent += stats.BytesSent;
         }
