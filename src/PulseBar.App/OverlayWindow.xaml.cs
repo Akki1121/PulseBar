@@ -9,6 +9,9 @@ public partial class OverlayWindow : Window
     public OverlayWindow(NetworkMonitor monitor)
     {
         InitializeComponent();
+
+        // Position the overlay when the window has loaded.
+        Loaded += (_, _) => PositionOnTaskbar();
         _monitor = monitor;
         _monitor.SpeedUpdated += OnSpeedUpdated;
 
@@ -29,6 +32,24 @@ public partial class OverlayWindow : Window
         {
             DownText.Text = $"↓ {SpeedFormatter.Format(speed.DownloadBytesPerSecond)}";
             UpText.Text = $"↑ {SpeedFormatter.Format(speed.UploadBytesPerSecond)}";
+            NativeMethods.KeepOnTop(this);
         });
+    }
+
+    // Distance from the taskbar's right edge
+    // This leaves small room for the tray + clock.
+    private const double RightOffset = 330;
+
+    private void PositionOnTaskbar()
+    {
+        if (!NativeMethods.TryGetTaskbarBounds(out var bar)) return;
+        if (PresentationSource.FromVisual(this)?.CompositionTarget is not { } target) return;
+
+        // Taskbar bounds are in device pixels; WPF positions in device-independent units.
+        var origin = target.TransformFromDevice.Transform(new Point(bar.Left, bar.Top));
+        var size = target.TransformFromDevice.Transform(new Point(bar.Width, bar.Height));
+
+        Left = origin.X + size.X - ActualWidth - RightOffset;
+        Top = origin.Y + (size.Y - ActualHeight) / 2;
     }
 }
