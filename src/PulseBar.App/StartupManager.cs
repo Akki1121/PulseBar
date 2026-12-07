@@ -1,10 +1,8 @@
-﻿
-
-using Microsoft.Win32;
+﻿using Microsoft.Win32;
 
 namespace PulseBar.App;
 
-public class StartupManager
+public static class StartupManager
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string AppName = "PulseBar";
@@ -18,13 +16,12 @@ public class StartupManager
         }
     }
 
-    public static void SetEnabled(bool enabled)
+    public static void SetEnabled(bool enable)
     {
         using var key = Registry.CurrentUser.OpenSubKey(RunKey, writable: true);
-
         if (key is null) return;
 
-        if (enabled)
+        if (enable)
         {
             if (Environment.ProcessPath is { } exe)
                 key.SetValue(AppName, $"\"{exe}\"");
