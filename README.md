@@ -22,14 +22,14 @@ PulseBar is my attempt to bring that little convenience back, built from scratch
 
 ## Requirements
 
-- Windows 10 or Windows 11
-- [.NET 11 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/11.0)
+- 64-bit Windows 10 or Windows 11
+- Nothing else. The download includes everything it needs.
 
 ## Getting started
 
 ### Download
 
-Grab the latest build from the [Releases](../../releases) page, unzip it, and run `PulseBar.App.exe`.
+Grab `PulseBar-v0.1.0-win-x64.zip` from the [Releases](../../releases) page, extract **all** the files into a folder, and run `PulseBar.App.exe`.
 
 ### Build from source
 
