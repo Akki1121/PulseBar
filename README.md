@@ -1,6 +1,6 @@
 # PulseBar
 
-**A lightweight, real-time network speed monitor that lives on your Windows taskbar. Built with .NET 10.**
+**A lightweight, real-time network speed monitor that lives on your Windows taskbar. Built with .NET 11.**
 
 ![PulseBar on the taskbar](docs/screenshot.png)
 
@@ -23,7 +23,7 @@ PulseBar is my attempt to bring that little convenience back, built from scratch
 ## Requirements
 
 - Windows 10 or Windows 11
-- [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [.NET 11 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/11.0)
 
 ## Getting started
 
@@ -122,7 +122,7 @@ PulseBar takes a different route: a small, borderless, always-on-top window posi
 
 ## How it's built
 
-- **.NET 10** with **WPF** for the overlay
+- **.NET 11** with **WPF** for the overlay
 - **WinForms `NotifyIcon`** for the tray icon
 - `System.Net.NetworkInformation` for reading adapter byte counters
 - **xUnit** for tests
